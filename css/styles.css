@@ -311,8 +311,9 @@ button { cursor: pointer; background: none; border: none; padding: 0; }
 .task--cancelled .task__text { text-decoration-style: dashed; }
 .task--cancelled .check { opacity: .65; }
 .task__comment {
-  grid-column: 2; margin: 0 0 8px; color: var(--muted);
-  font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
+  grid-column: 2; justify-self: start; max-width: 100%; margin: 0 0 8px; padding: 4px 7px;
+  background: var(--surface-3); border-radius: var(--r-sm); color: var(--muted);
+  font-size: 11px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
 }
 
 /* Теги: метка, перенос, отмена */
