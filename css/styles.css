@@ -310,6 +310,10 @@ button { cursor: pointer; background: none; border: none; padding: 0; }
 .task--done .task__text, .task--cancelled .task__text { color: var(--faint); text-decoration: line-through; }
 .task--cancelled .task__text { text-decoration-style: dashed; }
 .task--cancelled .check { opacity: .65; }
+.task__comment {
+  grid-column: 2; margin: 0 0 8px; color: var(--muted);
+  font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
+}
 
 /* Теги: метка, перенос, отмена */
 /* Название цели в теге — произвольной длины, а тег не переносится:
@@ -445,6 +449,7 @@ button { cursor: pointer; background: none; border: none; padding: 0; }
 .capture h2 { font-size: 22px; margin-bottom: 12px; }
 .capture__field { display: block; margin-bottom: 4px; font-size: 13px; color: var(--muted); }
 .capture .add__input { background: var(--bg); border: 1px solid var(--border-strong); }
+.capture textarea { display: block; resize: vertical; }
 .capture__actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
 
 /* ─────────────── 10. Мини-строки (месяцы в годовом виде) ─────────────── */

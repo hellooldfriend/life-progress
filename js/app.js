@@ -12,7 +12,10 @@
   const content = $('#content');
   const capture = $('#captureDialog');
   const captureInput = $('#captureInput');
+  const commentDialog = $('#commentDialog');
+  const commentInput = $('#commentInput');
   const t = (...args) => I18N.t(...args);
+  let commentTarget;
 
   $('#btnSettings').addEventListener('click', () => UI.toggleSettings());
   $('#settings').addEventListener('change', e => {
@@ -157,7 +160,27 @@
         if (actions) actions.open = false;
         startEdit(li.querySelector('.task__text'), key, id);
         break;
+      case 'comment': {
+        const task = Store.taskById(key, id);
+        if (!task) return;
+        actions.open = false;
+        actions.querySelector('summary').focus({ preventScroll: true });
+        commentTarget = { key, id };
+        commentInput.value = task.comment;
+        commentDialog.showModal();
+        break;
+      }
     }
+  });
+
+  $('#btnCancelComment').addEventListener('click', () => commentDialog.close());
+  $('#commentForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const { key, id } = commentTarget;
+    Store.updateTask(key, id, { comment: commentInput.value });
+    commentDialog.close();
+    UI.render();
+    UI.taskRow(key, id)?.querySelector('.task__more').focus({ preventScroll: true });
   });
 
   document.addEventListener('click', e => {
@@ -335,7 +358,7 @@
   /* ═════════════ Горячие клавиши ═════════════ */
 
   document.addEventListener('keydown', e => {
-    if (capture.open || e.isComposing) return;
+    if (capture.open || commentDialog.open || e.isComposing) return;
     if (e.key === 'Escape') {
       const actions = content.querySelector('.task__actions[open]');
       if (actions) {

@@ -134,9 +134,16 @@ const UI = (() => {
   const actionHTML = (act, label, neighbour) =>
     `<button type="button" class="task__action" data-act="${act}"${neighbour ? ` data-neighbour="${esc(neighbour.id)}"` : ''}>${esc(label)}</button>`;
 
-  const actionsHTML = actions => `<details class="task__actions">
+  const commentHTML = task => task.comment
+    ? `<p class="task__comment">${esc(task.comment)}</p>` : '';
+
+  const actionsHTML = (task, actions) => `<details class="task__actions">
     <summary class="task__more" aria-label="${esc(t('task.actions'))}" title="${esc(t('task.actions'))}">${ICONS.more}</summary>
-    <div class="task__action-list">${actionHTML('edit', t('task.edit'))}${actions}</div>
+    <div class="task__action-list">
+      ${actionHTML('edit', t('task.edit'))}
+      ${actionHTML('comment', t(task.comment ? 'comment.edit' : 'comment.add'))}
+      ${actions}
+    </div>
   </details>`;
 
   /**
@@ -190,7 +197,8 @@ const UI = (() => {
     return `<li class="${cls}" data-key="${key}" data-id="${esc(t.id)}">
       <button class="check" data-act="toggle" aria-pressed="${t.done}" aria-label="${esc(I18N.t('task.done'))}">${ICONS.tick}</button>
       <span class="task__text" data-act="edit" title="${esc(I18N.t('task.edit'))}">${esc(t.text)}${tags}</span>
-      ${actionsHTML(actions)}
+      ${commentHTML(t)}
+      ${actionsHTML(t, actions)}
       ${next}
     </li>`;
   }
@@ -209,7 +217,8 @@ const UI = (() => {
         <button class="tag tag--source" data-goto="${gotoAttr(stepKey)}"
                 title="${esc(I18N.t('tag.openPeriod'))}">${esc(Store.periodLabel(stepKey))}</button>
       </span>
-      ${actionsHTML(actionHTML('unlink', I18N.t('act.unlink')))}
+      ${commentHTML(t)}
+      ${actionsHTML(t, actionHTML('unlink', I18N.t('act.unlink')))}
     </li>`;
   }
 

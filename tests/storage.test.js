@@ -92,6 +92,25 @@ test('у задач без id появляется свой id', () => {
   assert.equal(new Set(ids).size, 2, 'id не совпадают');
 });
 
+test('комментарий цели сохраняется после переноса, перезапуска и импорта', () => {
+  const { Store, storage } = loadApp({ [KEY]: JSON.stringify({
+    periods: { '2026-08': { tasks: [{ id: 'goal', text: 'Обновить права', category: 'личное' }] } },
+  }) });
+  const original = 'Медсправка готова.\nЗаписаться в #ГИБДД.';
+  assert.equal(Store.taskById('2026-08', 'goal').comment, '', 'старая цель открывается с пустым комментарием');
+  Store.updateTask('2026-08', 'goal', { comment: `  ${original}  ` });
+  Store.carryTask('2026-08', 'goal');
+
+  const { Store: reopened } = loadApp({ [KEY]: storage.getItem(KEY) });
+  const backup = reopened.parseImport(JSON.stringify(reopened.get()));
+  const [goal] = backup.periods['2026-09'].tasks;
+  assert.equal(goal.comment, original, 'перенос и нормализация сохраняют текст и переносы строк');
+  assert.equal(goal.category, 'личное', 'решётка в комментарии не меняет метку');
+
+  reopened.updateTask('2026-09', 'goal', { comment: '  ' });
+  assert.equal(reopened.taskById('2026-09', 'goal').comment, '', 'пустой ввод удаляет только комментарий');
+});
+
 test('parseImport принимает свой бэкап и отвергает чужой файл', () => {
   const { Store } = loadApp();
   Store.addTask('2026-08-29', 'Купить матрас');

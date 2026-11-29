@@ -30,7 +30,7 @@
    остальной код не меняется.
 
    task: {
-     id, text,
+     id, text, comment,
      category: '',                       // метка вида #работа, задаётся прямо в тексте
      parentId: null,                     // шаг большой цели: ссылка на задачу в другом периоде
      done, doneAt,
@@ -200,6 +200,8 @@ const Store = (() => {
 
   const normalizeCategory = value =>
     String(value || '').trim().toLowerCase().replace(/^#/, '').split(/\s+/)[0] || '';
+
+  const normalizeComment = value => typeof value === 'string' ? value.trim() : '';
 
   /**
    * Делит введённую строку на текст и метку: «купить билеты #работа».
@@ -457,6 +459,7 @@ const Store = (() => {
         .map(t => ({
           id:          String(t.id || uid()),
           text:        t.text,
+          comment:     normalizeComment(t.comment),
           category:    normalizeCategory(t.category),
           parentId:    t.parentId ? String(t.parentId) : null,
           // Закрытая и отменённая одновременно — противоречие: закрытие сильнее
@@ -752,6 +755,7 @@ const Store = (() => {
     const task = {
       id: uid(),
       text,
+      comment: '',
       category: category || normalizeCategory(defaultCategory),
       parentId: null,
       done: false, doneAt: null,
@@ -782,6 +786,7 @@ const Store = (() => {
       task.category = category;
     }
     if (patch.category !== undefined) task.category = normalizeCategory(patch.category);
+    if (patch.comment !== undefined) task.comment = normalizeComment(patch.comment);
     if (patch.done !== undefined) {
       task.done = !!patch.done;
       task.doneAt = task.done ? new Date().toISOString() : null;

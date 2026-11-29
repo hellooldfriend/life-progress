@@ -64,6 +64,8 @@ const I18N = (() => {
 
     /* ── задачи ── */
     'task.done': 'Done', 'task.edit': 'Edit', 'task.add': 'Add', 'task.actions': 'Task actions',
+    'comment.title': 'Comment', 'comment.add': 'Add comment', 'comment.edit': 'Edit comment',
+    'comment.cancel': 'Cancel', 'comment.save': 'Save',
     'task.completed': n => `Completed · ${n}`,
     'act.moveTo': period => `Move to: ${period}`,
     'act.cancel': 'Cancel — not going to do it', 'act.restore': 'Bring back to work', 'act.delete': 'Delete',
@@ -187,6 +189,8 @@ const I18N = (() => {
     'ordinal': (n, horizon) => `${n}-${horizon === 'week' ? 'я' : 'й'}`,
 
     'task.done': 'Выполнено', 'task.edit': 'Изменить', 'task.add': 'Добавить', 'task.actions': 'Действия с задачей',
+    'comment.title': 'Комментарий', 'comment.add': 'Добавить комментарий', 'comment.edit': 'Изменить комментарий',
+    'comment.cancel': 'Отмена', 'comment.save': 'Сохранить',
     'task.completed': n => `Выполнено · ${n}`,
     'act.moveTo': period => `Перенести: ${period}`,
     'act.cancel': 'Отменить — не буду делать', 'act.restore': 'Вернуть в работу', 'act.delete': 'Удалить',
